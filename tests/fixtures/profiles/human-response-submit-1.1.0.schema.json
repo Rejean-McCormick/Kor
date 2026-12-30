@@ -1,0 +1,16 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "context_ref": "example-reference",
+    "response_schema_ref": "example-reference",
+    "response": {
+      "example": "answer"
+    }
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "context_ref",
+    "response_schema_ref",
+    "response"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "format": "kor.ik-profile-index/1",
+  "ik_profile_schema": "https://interaction-kernel.dev/schemas/1.1/profile.schema.json",
+  "profiles": [
+    {
+      "id": "kor.availability.changed",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "availability-changed-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.contribution.submit",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "contribution-submit-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.task.offer.published",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "task-offer-published-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.task.offer.respond",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "task-offer-respond-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.role.proposal.published",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "role-proposal-published-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.role.proposal.respond",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "role-proposal-respond-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.assignment.changed",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "assignment-changed-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.work.instruction.published",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "work-instruction-published-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.work.acknowledge",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "work-acknowledge-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.work.status.submit",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "work-status-submit-1.0.0.profile.json"
+    },
+    {
+      "id": "orgo.evidence.submit",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "evidence-submit-1.0.0.profile.json"
+    },
+    {
+      "id": "kor.location.session.changed",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "location-session-changed-1.0.0.profile.json"
+    },
+    {
+      "id": "kor.human.read",
+      "version": "1.0.0",
+      "class": "event",
+      "descriptor": "human-read-1.0.0.profile.json"
+    },
+    {
+      "id": "kor.human.response.submit",
+      "version": "1.0.0",
+      "class": "command",
+      "descriptor": "human-response-submit-1.0.0.profile.json"
+    }
+  ]
+}

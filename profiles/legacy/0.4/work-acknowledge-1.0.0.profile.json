@@ -1,0 +1,26 @@
+{
+  "id": "orgo.work.acknowledge",
+  "version": "1.0.0",
+  "class": "command",
+  "description": "Record a human acknowledgement where the domain requires it",
+  "source_systems": [
+    "kor"
+  ],
+  "target_systems": [
+    "orgo"
+  ],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/work-acknowledge/1.0.0.schema.json",
+  "authority": {
+    "required": true
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "required",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "required",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

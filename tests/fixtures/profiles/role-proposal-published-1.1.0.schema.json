@@ -1,0 +1,18 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "proposal_ref": "example-reference",
+    "role_ref": "example-reference",
+    "subject_ref": "example-reference",
+    "respond_by": "2030-01-01T00:00:00Z",
+    "owner_revision": 1
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "proposal_ref",
+    "role_ref",
+    "subject_ref",
+    "respond_by",
+    "owner_revision"
+  ]
+}

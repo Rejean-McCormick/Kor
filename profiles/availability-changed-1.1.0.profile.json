@@ -1,0 +1,25 @@
+{
+  "id": "kor.availability.changed",
+  "version": "1.1.0",
+  "class": "event",
+  "description": "Kor availability declaration changed",
+  "source_systems": [
+    "kor"
+  ],
+  "target_systems": [],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/availability-changed/1.1.0.schema.json",
+  "authority": {
+    "required": false,
+    "accepted_kinds": []
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "optional",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "optional",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/schemas/mandate-presentation/1.0/mandate-presentation.schema.json",
+  "title": "Kor Mandate Presentation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "presentation_id",
+    "authority_context",
+    "proof_material",
+    "human_display",
+    "created_at"
+  ],
+  "properties": {
+    "presentation_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "interaction_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "subject_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "authority_context": {
+      "type": "object"
+    },
+    "artifact_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object"
+      }
+    },
+    "proof_material": {
+      "type": "object"
+    },
+    "scope_summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 4000
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "offline_verification": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "human_display": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

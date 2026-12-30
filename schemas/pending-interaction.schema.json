@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/schemas/pending-interaction/2.0/pending-interaction.schema.json",
+  "title": "Kor Pending IK Interaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "local_queue_id",
+    "envelope",
+    "created_at_local",
+    "transport_state",
+    "attempt_count",
+    "admission_state",
+    "outcome_state"
+  ],
+  "properties": {
+    "local_queue_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "envelope": {
+      "$ref": "https://interaction-kernel.dev/schemas/1.1/envelope.schema.json"
+    },
+    "request_fingerprint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "created_at_local": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transport_state": {
+      "enum": [
+        "queued",
+        "sending",
+        "transported",
+        "retry_wait",
+        "failed"
+      ]
+    },
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_attempt_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_delivery_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "last_ik_receipt": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "last_error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "admission_state": {
+      "enum": [
+        "unknown",
+        "accepted",
+        "rejected",
+        "blocked"
+      ]
+    },
+    "outcome_state": {
+      "enum": [
+        "unknown",
+        "succeeded",
+        "failed"
+      ]
+    }
+  },
+  "$comment": "Canonical receipt validation belongs to the pinned owner binding. No client status is authoritative."
+}

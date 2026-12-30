@@ -1,0 +1,12 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "offer_ref": "example-reference",
+    "decision": "accept"
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "offer_ref",
+    "decision"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "kor_tandem_security_p1",
+  "title": "KOR / TANDEM / SECURITE LOCALE / P1",
+  "sentinel": "pyproject.toml",
+  "entries": [
+    {
+      "path": ".gitignore",
+      "old": "f85ba64a9e37eafe01f42eb5265d5fff5421c86c6ddad47df5e236708113cb1e",
+      "new": "96cc0196a6d91c2c3cb3708de64525fe0f6c20b520e99e3669d191dfa8575429"
+    },
+    {
+      "path": ".dockerignore",
+      "old": "2bc1e34a9a87f97d926698f8787c9ef31f87111ebf2525b7c389db69d2f4b0bd",
+      "new": "03ba4fa2163c13fa9e349417f02658982b837d00c414a14b7baefb66c82d6225"
+    },
+    {
+      "path": ".smartignore",
+      "old": null,
+      "new": "f70ebcfe53ff803febba3d63526fc98e8bbfd16a29c3217a110badcd2f7b79eb"
+    },
+    {
+      "path": "SECURITY.md",
+      "old": "5049c035f73764cfcbc88bb42d6bb4231a5c83a64a26eaf30db2065c4adf43f6",
+      "new": "3d8b6dfaa8faa7dfbb23ba08e4f52d375fcacdba62991678e0be22b3b2b53200"
+    },
+    {
+      "path": "scripts/koali_service.py",
+      "old": "c9f86bc7390b718177508ee12f71e41ae9edc16165e4cd812ad6c5dc9621846b",
+      "new": "bcfcf8208795e3846d5933accc2819d1dd53199881f1323a6b77f3e1a40f0df7"
+    },
+    {
+      "path": "tools/tandem_tour_kor/tests/test_local_guard.py",
+      "old": null,
+      "new": "db5a5389076d69fa8069ed56fd1f898d5f5ecc00c80cd8d7f4a7b7239f735e05"
+    }
+  ],
+  "test_copy": [
+    ".gitignore",
+    ".dockerignore",
+    ".smartignore",
+    "SECURITY.md",
+    "scripts/koali_service.py",
+    "tools/tandem_tour_kor/tests/test_local_guard.py"
+  ],
+  "commands": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/tandem_tour_kor/tests",
+      "-q"
+    ],
+    [
+      "-m",
+      "compileall",
+      "-q",
+      "scripts/koali_service.py",
+      "tools/tandem_tour_kor/tests"
+    ]
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/schemas/relay-session/2.0/relay-session.schema.json",
+  "title": "Kor Relay Session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "protocol",
+    "created_at",
+    "relay_device_id",
+    "fingerprint",
+    "state"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 128
+    },
+    "protocol": {
+      "const": "kor-relay/2"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "relay_device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 256
+    },
+    "context_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      }
+    },
+    "participant_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "state": {
+      "enum": [
+        "starting",
+        "active",
+        "stopping",
+        "closed"
+      ]
+    },
+    "policy_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512
+    },
+    "upstream_status": {
+      "enum": [
+        "online",
+        "offline",
+        "intermittent"
+      ]
+    },
+    "policy_mode": {
+      "enum": [
+        "transport_only",
+        "transport_with_cached_policy",
+        "transport_with_explicit_delegation_material"
+      ]
+    }
+  }
+}

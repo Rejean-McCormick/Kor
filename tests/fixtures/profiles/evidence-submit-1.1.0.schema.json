@@ -1,0 +1,16 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "context_ref": "example-reference",
+    "evidence_kind": "example-reference",
+    "artifact_ref_ids": [
+      "example-reference"
+    ]
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "context_ref",
+    "evidence_kind",
+    "artifact_ref_ids"
+  ]
+}

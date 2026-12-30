@@ -1,0 +1,25 @@
+{
+  "id": "kor.location.session.changed",
+  "version": "1.0.0",
+  "class": "event",
+  "description": "A user-controlled Kor location-sharing session changed",
+  "source_systems": [
+    "kor"
+  ],
+  "target_systems": [],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/location-session-changed/1.0.0.schema.json",
+  "authority": {
+    "required": false,
+    "accepted_kinds": []
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "optional",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "optional",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

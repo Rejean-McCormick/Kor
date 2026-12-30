@@ -1,0 +1,14 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "contribution_type": "example-reference",
+    "context_ref": "example-reference",
+    "text": "example-reference"
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "contribution_type",
+    "context_ref",
+    "text"
+  ]
+}

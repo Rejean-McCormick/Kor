@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/orgo/dispatch-offer-v1.json",
+  "title": "Orgo Dispatch Offer v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "offer_id", "task_id", "candidate_subject_id", "organization_id",
+    "created_at", "accept_by", "display_summary", "urgency", "status", "revision"
+  ],
+  "properties": {
+    "offer_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "case_id": { "type": ["string", "null"], "maxLength": 128 },
+    "candidate_subject_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "organization_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "accept_by": { "type": "string", "format": "date-time" },
+    "execution_due_at": { "type": ["string", "null"], "format": "date-time" },
+    "display_summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "urgency": { "enum": ["ROUTINE", "PRIORITY", "URGENT", "CRITICAL"] },
+    "qualification_snapshot_ref": { "type": ["string", "null"], "maxLength": 256 },
+    "status": {
+      "enum": ["CREATED", "DELIVERED", "ACCEPTED", "DECLINED", "EXPIRED", "WITHDRAWN"]
+    },
+    "status_reason": { "type": ["string", "null"], "maxLength": 500 },
+    "assignment_ref": { "type": ["string", "null"], "maxLength": 256 },
+    "revision": { "type": "integer", "minimum": 0 }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "orgo.task.offer.published",
+  "version": "1.1.0",
+  "class": "event",
+  "description": "An Orgo task offer was committed and is available for human response",
+  "source_systems": [
+    "orgo"
+  ],
+  "target_systems": [
+    "kor"
+  ],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/task-offer-published/1.1.0.schema.json",
+  "authority": {
+    "required": false,
+    "accepted_kinds": []
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "optional",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "optional",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

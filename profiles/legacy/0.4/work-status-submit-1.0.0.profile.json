@@ -1,0 +1,26 @@
+{
+  "id": "orgo.work.status.submit",
+  "version": "1.0.0",
+  "class": "command",
+  "description": "Submit human-reported progress or checkpoint information",
+  "source_systems": [
+    "kor"
+  ],
+  "target_systems": [
+    "orgo"
+  ],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/work-status-submit/1.0.0.schema.json",
+  "authority": {
+    "required": true
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "required",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "required",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

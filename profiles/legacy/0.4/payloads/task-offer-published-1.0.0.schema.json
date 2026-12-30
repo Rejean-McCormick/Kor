@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/task-offer-published/1.0.0.schema.json",
+  "title": "An Orgo task offer was committed and is available for human response Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "offer_ref",
+    "task_ref",
+    "respond_by"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "offer_ref": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "task_ref": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "respond_by": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "execute_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "allowed_responses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "accept",
+          "decline"
+        ]
+      }
+    }
+  }
+}

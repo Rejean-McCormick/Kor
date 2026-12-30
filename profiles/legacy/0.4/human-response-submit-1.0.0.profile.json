@@ -1,0 +1,24 @@
+{
+  "id": "kor.human.response.submit",
+  "version": "1.0.0",
+  "class": "command",
+  "description": "Generic structured human response when no narrower owner Profile exists",
+  "source_systems": [
+    "kor"
+  ],
+  "target_systems": [],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/human-response-submit/1.0.0.schema.json",
+  "authority": {
+    "required": true
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "required",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "required",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

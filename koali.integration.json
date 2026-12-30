@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "productId": "kor",
+  "owner": "Kor",
+  "variables": {
+    "apiPort": {
+      "type": "port",
+      "env": "KOALI_KOR_PORT",
+      "default": 8305
+    },
+    "orgoApiPort": {
+      "type": "port",
+      "env": "KOALI_ORGO_BACKEND_PORT",
+      "default": 21115
+    }
+  },
+  "surface": {
+    "mode": "headless"
+  },
+  "processes": [
+    {
+      "id": "service",
+      "cwd": ".",
+      "command": {
+        "win32": ".venv\\Scripts\\python.exe",
+        "default": ".venv/bin/python"
+      },
+      "args": [
+        "scripts/koali_service.py",
+        "--runtime-dir",
+        ".koali-runtime",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "${apiPort}"
+      ],
+      "probeId": "ready",
+      "env": {
+        "KOR_IK_LOCK": "deployments/orgo/ik.lock.json",
+        "ORGO_BASE_URL": "http://127.0.0.1:${orgoApiPort}",
+        "KOR_ALLOW_INSECURE_LOCAL_ORGO": "true",
+        "KOALI_KOR_AUTO_BIND_ORGO": "true"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "live",
+      "url": "http://127.0.0.1:${apiPort}/health/live",
+      "required": true,
+      "statuses": [
+        200
+      ],
+      "timeoutMs": 2000
+    },
+    {
+      "id": "ready",
+      "url": "http://127.0.0.1:${apiPort}/health/ready",
+      "required": true,
+      "statuses": [
+        200
+      ],
+      "timeoutMs": 3000
+    },
+    {
+      "id": "orgo",
+      "url": "http://127.0.0.1:${apiPort}/health/orgo",
+      "required": true,
+      "statuses": [
+        200
+      ],
+      "timeoutMs": 3000
+    }
+  ]
+}

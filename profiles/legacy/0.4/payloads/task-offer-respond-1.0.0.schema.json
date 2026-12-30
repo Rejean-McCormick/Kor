@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/task-offer-respond/1.0.0.schema.json",
+  "title": "Submit a human response to an Orgo task offer Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "offer_ref",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "offer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "decision": {
+      "enum": [
+        "accept",
+        "decline"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  }
+}

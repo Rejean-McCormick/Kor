@@ -1,0 +1,29 @@
+{
+  "specversion": "ik/1.1",
+  "baseline": "interaction-kernel snapshot supplied with Kor/Orgo qualification 2026-10-03",
+  "adapter": "orgo_binding.py",
+  "owner_profiles": [
+    "orgo.work.status.submit/1.1.0"
+  ],
+  "canonical_schemas": {
+    "envelope": "canonical/envelope.schema.json",
+    "profile": "canonical/profile.schema.json",
+    "receipt": "canonical/receipt.schema.json"
+  },
+  "profile_contracts": {
+    "orgo.work.status.submit/1.1.0": {
+      "descriptor": "profiles/orgo.work.status.submit-1.1.0.profile.json",
+      "payload": "profiles/work-status-submit-1.1.0.schema.json"
+    }
+  },
+  "files": {
+    "README.md": "2168d0367d6eee56ae59d6993215fe7e3336f146f4f08919873027f23c7c2936",
+    "canonical/artifact-ref.schema.json": "e423bbf0cb20c7c464f41cb22308bfd23a231c251a4c276ad10b0b2649c82369",
+    "canonical/envelope.schema.json": "1584ab44ec27e8a99fa64927a0cd72d520d0fe6a12df3ceac43001cf818b7d9e",
+    "canonical/profile.schema.json": "5d0e1a7edb62eb8020683b3789bfe3f96c14db80edcf796f67b31005b20187af",
+    "canonical/receipt.schema.json": "f3abe499b1cc5cb847afab55adb05966693d3cd230f6450727b9ed0a0ee39e26",
+    "orgo_binding.py": "0fbbcd9e8f133914868223baeaa646fac66682bba4ef11c0a63f191daee90098",
+    "profiles/orgo.work.status.submit-1.1.0.profile.json": "012bbea372fa8a9542ed3a4a2bbf50cf0581df31ae0467d89904e2f959bb3351",
+    "profiles/work-status-submit-1.1.0.schema.json": "7e3b0d2719b4123c57e16e733a6c344b6aa8855aeba9f630ddf1032daac02b25"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/evidence-submit/1.1.0.schema.json",
+  "title": "Submit field evidence artifact references for Orgo intake Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_ref",
+    "evidence_kind",
+    "artifact_ref_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "context_ref": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1
+    },
+    "evidence_kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "extensions": {
+      "type": "object",
+      "maxProperties": 30
+    },
+    "artifact_ref_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    }
+  }
+}

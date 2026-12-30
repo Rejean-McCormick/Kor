@@ -1,0 +1,24 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "session_id": "example-reference",
+    "task_ref": "example-reference",
+    "subject_ref": "example-reference",
+    "state": "active",
+    "changed_at": "2030-01-01T00:00:00Z",
+    "expires_at": "2030-01-01T00:00:00Z",
+    "purpose": "example-reference",
+    "version": 1
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "session_id",
+    "task_ref",
+    "subject_ref",
+    "state",
+    "changed_at",
+    "expires_at",
+    "purpose",
+    "version"
+  ]
+}

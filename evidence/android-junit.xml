@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.koali.kor.AccountTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-01T09:43:11.053Z" hostname="c4a7cdca46a5" time="0.029">
+  <properties/>
+  <testcase name="cacheIdentityIsUnambiguousAndScoped" classname="org.koali.kor.AccountTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

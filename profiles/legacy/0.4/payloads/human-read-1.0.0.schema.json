@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/human-read/1.0.0.schema.json",
+  "title": "Kor observed a human read/seen fact where policy permits Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

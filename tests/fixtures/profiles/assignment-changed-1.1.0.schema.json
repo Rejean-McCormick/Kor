@@ -1,0 +1,20 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "assignment_ref": "example-reference",
+    "task_ref": "example-reference",
+    "subject_ref": "example-reference",
+    "state": "assigned",
+    "owner_revision": 1,
+    "changed_at": "2030-01-01T00:00:00Z"
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "assignment_ref",
+    "task_ref",
+    "subject_ref",
+    "state",
+    "owner_revision",
+    "changed_at"
+  ]
+}

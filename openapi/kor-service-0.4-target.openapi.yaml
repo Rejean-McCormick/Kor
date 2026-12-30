@@ -1,0 +1,364 @@
+openapi: 3.1.0
+info:
+  title: Kor Service API
+  version: 0.4.0-spec
+  description: >-
+    Human-layer API for Korio projections, pending IK interactions, email,
+    relay, mandate presentation, device state and synchronization. This API
+    does not replace the canonical Interaction Kernel protocol.
+servers:
+  - url: https://kor.example.invalid
+paths:
+  /v1/korios/{projection_id}:
+    get:
+      operationId: getKorioProjection
+      parameters:
+        - in: path
+          name: projection_id
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Korio projection
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/korio.schema.json
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/interactions/{interaction_id}/projections:
+    get:
+      operationId: listInteractionProjections
+      parameters:
+        - in: path
+          name: interaction_id
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Authorized human projections for the canonical IK interaction
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../schemas/korio.schema.json
+  /v1/interactions:
+    post:
+      operationId: submitInteraction
+      description: Submit a complete canonical IK envelope through the Kor boundary.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema: {type: string}
+          description: Transport/API convenience; canonical logical idempotency is the IK envelope field/Profile semantics.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: https://interaction-kernel.dev/schemas/1.1/envelope.schema.json
+      responses:
+        '202':
+          description: Accepted by Kor Service for boundary processing; not business success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InteractionSubmission'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/interactions/{interaction_id}/status:
+    get:
+      operationId: getInteractionStatus
+      parameters:
+        - in: path
+          name: interaction_id
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Kor-observed transport/admission/reconciliation status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InteractionStatus'
+  /v1/sync/projections:
+    get:
+      operationId: syncProjections
+      parameters:
+        - in: query
+          name: cursor
+          schema: {type: [string, 'null']}
+      responses:
+        '200':
+          description: Projection delta page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectionSyncPage'
+  /v1/sync/pending:
+    post:
+      operationId: syncPendingInteractions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              maxItems: 500
+              items:
+                $ref: ../schemas/pending-interaction.schema.json
+      responses:
+        '200':
+          description: Per-interaction transport/admission observations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InteractionStatus'
+  /v1/email/ingress:
+    post:
+      operationId: ingestEmail
+      description: Preserve source email and map only explicit/allowed semantics to IK interactions.
+      requestBody:
+        required: true
+        content:
+          message/rfc822:
+            schema: {type: string, contentEncoding: base64}
+          application/json:
+            schema:
+              $ref: ../schemas/korio-email-artifact.schema.json
+      responses:
+        '202':
+          description: Email source accepted for parsing/reconciliation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailIngressResult'
+  /v1/email/render:
+    post:
+      operationId: renderEmail
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projection_id, profile]
+              properties:
+                projection_id: {type: string}
+                profile: {enum: [minimal, compatible, portable_rich]}
+      responses:
+        '200':
+          description: Rendered RFC email source/package
+          content:
+            message/rfc822:
+              schema: {type: string, contentEncoding: base64}
+  /v1/relay/sessions:
+    post:
+      operationId: createRelaySession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/relay-session.schema.json
+      responses:
+        '201':
+          description: Relay session created
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/relay-session.schema.json
+  /v1/relay/sessions/{session_id}/deliveries:
+    post:
+      operationId: submitRelayDelivery
+      parameters:
+        - in: path
+          name: session_id
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelayDeliveryRequest'
+      responses:
+        '202':
+          description: Accepted by relay transport only
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/kor-delivery-receipt.schema.json
+  /v1/mandate/presentations:
+    post:
+      operationId: createMandatePresentation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/mandate-presentation.schema.json
+      responses:
+        '201':
+          description: Kor presentation created; no owner-domain authority transition implied
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/mandate-presentation.schema.json
+  /v1/mandate/verify:
+    post:
+      operationId: verifyMandatePresentation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [presentation]
+              properties:
+                presentation:
+                  $ref: ../schemas/mandate-presentation.schema.json
+                requested_scope: {type: [object, 'null']}
+      responses:
+        '200':
+          description: Verification/assurance observation, not a redeem or owner mutation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MandateVerification'
+  /v1/devices/register:
+    post:
+      operationId: registerDevice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRegistrationRequest'
+      responses:
+        '201':
+          description: Device registered with Kor security boundary
+  /v1/availability:
+    get:
+      operationId: getAvailability
+      responses:
+        '200':
+          description: Current Kor-owned availability declaration
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Availability'}
+    put:
+      operationId: putAvailability
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Availability'}
+      responses:
+        '200':
+          description: Committed Kor availability; external event emission is asynchronous when configured
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Availability'}
+components:
+  responses:
+    BadRequest:
+      description: Invalid request/schema/profile mapping
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    NotFound:
+      description: Not found or not visible
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    Conflict:
+      description: Idempotency/domain/reconciliation conflict
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    InteractionSubmission:
+      type: object
+      required: [interaction_id, kor_status]
+      properties:
+        interaction_id: {type: string}
+        kor_status: {enum: [queued, transported, accepted, rejected, conflict, failed]}
+        delivery_id: {type: [string, 'null']}
+        note: {type: [string, 'null']}
+    InteractionStatus:
+      type: object
+      required: [interaction_id, kor_status]
+      properties:
+        interaction_id: {type: string}
+        kor_status: {enum: [local_only, queued, transported, accepted, rejected, owner_confirmed, completed, conflict, failed]}
+        last_delivery_receipt:
+          oneOf:
+            - $ref: ../schemas/kor-delivery-receipt.schema.json
+            - type: 'null'
+        ik_receipt: {type: [object, 'null']}
+        owner_state_ref: {type: [string, 'null']}
+    ProjectionSyncPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: ../schemas/korio.schema.json
+        next_cursor: {type: [string, 'null']}
+    EmailIngressResult:
+      type: object
+      required: [artifact_id, state]
+      properties:
+        artifact_id: {type: string}
+        interaction_id: {type: [string, 'null']}
+        projection_id: {type: [string, 'null']}
+        state: {enum: [stored, mapped, needs_review, rejected]}
+    RelayDeliveryRequest:
+      type: object
+      required: [delivery_id, payload_type, payload]
+      properties:
+        delivery_id: {type: string}
+        payload_type: {enum: [ik_interaction, ik_protocol_record, korio_projection, artifact_ref, artifact_chunk, semantic_package, trust_bundle]}
+        payload: {}
+        payload_digest: {type: [string, 'null']}
+    MandateVerification:
+      type: object
+      required: [state, checks]
+      properties:
+        state: {enum: [VALID_ONLINE, VALID_OFFLINE_UNCONFIRMED, INVALID, REVOKED, ALREADY_REDEEMED]}
+        checks: {type: array, items: {type: object}}
+        authority_context: {type: [object, 'null']}
+        owner_action_required: {type: boolean}
+    DeviceRegistrationRequest:
+      type: object
+      required: [device_id, subject_ref, public_key]
+      properties:
+        device_id: {type: string}
+        subject_ref: {type: string}
+        public_key: {type: object}
+        push_token: {type: [string, 'null']}
+    Availability:
+      type: object
+      required: [availability_id, subject_ref, starts_at, ends_at, version]
+      properties:
+        availability_id: {type: string}
+        subject_ref: {type: string}
+        starts_at: {type: string, format: date-time}
+        ends_at: {type: string, format: date-time}
+        categories: {type: array, items: {type: string}}
+        constraints: {type: [object, 'null']}
+        version: {type: integer, minimum: 1}
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: [string, 'null']}
+        code: {type: [string, 'null']}

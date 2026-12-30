@@ -1,0 +1,368 @@
+{
+  "surface_specversion": "kor.surface/1.2",
+  "surface_id": "surface-adaptive-0001",
+  "owner": {
+    "system": "konnaxion",
+    "surface_ref": "konnaxion:world:demo/home",
+    "deep_link": "https://example.test/w/demo"
+  },
+  "audience": {
+    "subject_ref": "alice",
+    "locale": "fr-CA"
+  },
+  "world": {
+    "world_ref": "world-demo",
+    "title": "Mon World"
+  },
+  "navigation": {
+    "destination_ref": "nav:home",
+    "stable_key": "home",
+    "label": "Accueil",
+    "icon": "home",
+    "group": "Principal",
+    "order": 0,
+    "primary": true,
+    "primary_candidate": true,
+    "parent_surface_ref": null
+  },
+  "presentation": {
+    "title": "Bonjour Alice",
+    "announcement": "Deux éléments demandent votre attention.",
+    "body": null
+  },
+  "attention": {
+    "kind": "required",
+    "priority_band": 4,
+    "required": true,
+    "unread": false,
+    "changed": false,
+    "due_at": "2030-01-01T12:00:00Z",
+    "badge": "2",
+    "reason": "Deux actions requises",
+    "class": "A1",
+    "dismissible": false,
+    "snooze_allowed": false,
+    "max_snooze_minutes": null
+  },
+  "promotion": {
+    "eligible": true,
+    "placements": [
+      "home_primary",
+      "home_attention"
+    ],
+    "owner_weight": 10,
+    "reason": "À faire maintenant",
+    "starts_at": null,
+    "expires_at": null
+  },
+  "continuation": {
+    "resumable": true,
+    "progress": 0.5,
+    "resume_surface_ref": "surface-work-0002",
+    "label": "Continuer"
+  },
+  "primary_action": {
+    "label": "Continuer mon travail",
+    "kind": "navigate",
+    "target_surface_ref": "surface-work-0002",
+    "requires_confirmation": false
+  },
+  "secondary_actions": [
+    {
+      "label": "Confirmer",
+      "kind": "owner_action",
+      "owner_action_ref": "owner:continue",
+      "requires_confirmation": true
+    }
+  ],
+  "stats": [
+    {
+      "label": "à traiter",
+      "value": "2"
+    },
+    {
+      "label": "actifs",
+      "value": "12"
+    }
+  ],
+  "items": [
+    {
+      "item_ref": "item:1",
+      "title": "Nouvelle consigne",
+      "summary": "Consultez la mise à jour.",
+      "meta": "Aujourd’hui",
+      "target_surface_ref": "surface-work-0002",
+      "deep_link": null,
+      "attention": {
+        "kind": "changed",
+        "priority_band": 2,
+        "required": false,
+        "unread": false,
+        "changed": true,
+        "due_at": null,
+        "badge": null,
+        "reason": "Mis à jour"
+      },
+      "promotion": {
+        "eligible": true,
+        "placements": [
+          "home_attention"
+        ],
+        "owner_weight": 5,
+        "reason": "Nouveau",
+        "starts_at": null,
+        "expires_at": null
+      }
+    }
+  ],
+  "created_at": "2030-01-01T00:00:00Z",
+  "expires_at": null,
+  "revision": 7,
+  "updated_at": "2030-01-01T01:00:00Z",
+  "intent": "act",
+  "freshness": {
+    "observed_at": "2030-01-01T00:59:00Z",
+    "stale_after": "2030-01-01T02:00:00Z",
+    "expires_at": "2030-01-01T04:00:00Z",
+    "policy": "safety_sensitive"
+  },
+  "interruption": {
+    "level": "priority_notify",
+    "allowed_cross_world": true,
+    "requires_acknowledgement": true,
+    "acknowledgement_action_ref": "owner:continue",
+    "expires_at": "2030-01-01T04:00:00Z",
+    "reason": "Instruction importante",
+    "disclosure_title": "Attention requise",
+    "disclosure_body": "Une instruction de sécurité doit être confirmée."
+  },
+  "blocks": [
+    {
+      "block_id": "announce",
+      "kind": "announcement",
+      "title": "Situation",
+      "data": {
+        "text": "La collecte est active.",
+        "tone": "warning"
+      }
+    },
+    {
+      "block_id": "steps",
+      "kind": "checklist",
+      "title": "Étapes",
+      "data": {
+        "items": [
+          {
+            "item_id": "step-1",
+            "label": "Inspecter",
+            "required": true,
+            "state": "open"
+          }
+        ],
+        "submit_action": {
+          "label": "Soumettre",
+          "kind": "owner_action",
+          "owner_action_ref": "owner:continue",
+          "requires_confirmation": true
+        }
+      }
+    },
+    {
+      "block_id": "form",
+      "kind": "form",
+      "title": "Observation",
+      "data": {
+        "fields": [
+          {
+            "field_id": "note",
+            "label": "Note",
+            "type": "long_text",
+            "required": true,
+            "min_length": 3
+          }
+        ],
+        "submit_action": {
+          "label": "Envoyer",
+          "kind": "owner_action",
+          "owner_action_ref": "owner:continue",
+          "requires_confirmation": false
+        }
+      }
+    },
+    {
+      "block_id": "capture",
+      "kind": "capture",
+      "title": "Preuves",
+      "data": {
+        "modes": [
+          "photo",
+          "audio",
+          "file",
+          "qr",
+          "location"
+        ],
+        "max_items": 10,
+        "submit_action": {
+          "label": "Joindre",
+          "kind": "owner_action",
+          "owner_action_ref": "owner:continue",
+          "requires_confirmation": false
+        }
+      },
+      "capability_requirements": [
+        {
+          "capability": "camera",
+          "importance": "preferred",
+          "purpose": "Prendre une photo",
+          "fallback": "Ajouter un fichier"
+        }
+      ]
+    },
+    {
+      "block_id": "timeline",
+      "kind": "timeline",
+      "title": "Chronologie",
+      "data": {
+        "events": [
+          {
+            "event_id": "e1",
+            "title": "Signal reçu",
+            "observed_at": "2030-01-01T00:10:00Z",
+            "recorded_at": "2030-01-01T00:11:00Z",
+            "synced_at": "2030-01-01T00:12:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "block_id": "map",
+      "kind": "map",
+      "title": "Lieux",
+      "data": {
+        "points": [
+          {
+            "point_id": "p1",
+            "label": "Site A",
+            "latitude": 45.5,
+            "longitude": -72.0,
+            "observed_at": "2030-01-01T00:15:00Z",
+            "precision_m": 12.0
+          }
+        ],
+        "show_route": false
+      }
+    },
+    {
+      "block_id": "compare",
+      "kind": "compare",
+      "title": "Options",
+      "data": {
+        "criteria": [
+          {
+            "criterion_id": "c1",
+            "label": "Délai"
+          }
+        ],
+        "options": [
+          {
+            "option_id": "o1",
+            "label": "Option A",
+            "values": {
+              "c1": "10 min"
+            }
+          },
+          {
+            "option_id": "o2",
+            "label": "Option B",
+            "values": {
+              "c1": "20 min"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "block_id": "discussion",
+      "kind": "discussion",
+      "title": "Échanges",
+      "data": {
+        "messages": [
+          {
+            "message_id": "m1",
+            "body": "Reçu.",
+            "created_at": "2030-01-01T00:20:00Z",
+            "author": "Équipe"
+          }
+        ],
+        "submit_action": {
+          "label": "Répondre",
+          "kind": "owner_action",
+          "owner_action_ref": "owner:continue",
+          "requires_confirmation": false
+        }
+      }
+    },
+    {
+      "block_id": "media",
+      "kind": "media",
+      "title": "Consigne",
+      "content_locale": "fr-CA",
+      "source_revision": 7,
+      "translation_revision": 7,
+      "translation_status": "current",
+      "translation_policy": "display_with_warning",
+      "data": {
+        "items": [
+          {
+            "media_id": "md1",
+            "kind": "text",
+            "title": "Instruction",
+            "text": "Rester dans la zone autorisée.",
+            "locale": "fr-CA",
+            "source_ref": "owner:doc:1"
+          }
+        ]
+      }
+    },
+    {
+      "block_id": "relationship",
+      "kind": "relationship",
+      "title": "Relations",
+      "data": {
+        "nodes": [
+          {
+            "node_id": "n1",
+            "label": "Incident"
+          },
+          {
+            "node_id": "n2",
+            "label": "Site",
+            "target_surface_ref": "surface-adaptive-0001"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "concerne"
+          }
+        ]
+      }
+    },
+    {
+      "block_id": "status",
+      "kind": "status",
+      "title": "État",
+      "data": {
+        "items": [
+          {
+            "label": "Synchronisation",
+            "state": "current",
+            "detail": "À jour",
+            "updated_at": "2030-01-01T01:00:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}

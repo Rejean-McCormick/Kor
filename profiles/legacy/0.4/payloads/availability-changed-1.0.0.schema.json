@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/availability-changed/1.0.0.schema.json",
+  "title": "Kor availability declaration changed Payload",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "availability_id",
+    "subject_ref",
+    "starts_at",
+    "ends_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "availability_id": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "subject_ref": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      }
+    }
+  }
+}

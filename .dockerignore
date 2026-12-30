@@ -1,0 +1,11 @@
+.git
+.venv
+var
+android
+__pycache__
+.pytest_cache
+
+# Local credentials and test artifacts must never enter Docker build context
+.koali-runtime
+.pytest_tmp
+.koali-update-backups

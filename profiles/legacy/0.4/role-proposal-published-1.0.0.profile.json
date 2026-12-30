@@ -1,0 +1,27 @@
+{
+  "id": "orgo.role.proposal.published",
+  "version": "1.0.0",
+  "class": "event",
+  "description": "A role proposal was committed for human presentation",
+  "source_systems": [
+    "orgo"
+  ],
+  "target_systems": [
+    "kor"
+  ],
+  "payload_schema": "https://spec.koali.invalid/kor/profiles/payloads/role-proposal-published/1.0.0.schema.json",
+  "authority": {
+    "required": false,
+    "accepted_kinds": []
+  },
+  "delivery": {
+    "durability": "durable",
+    "idempotency": "optional",
+    "ordering": "subject"
+  },
+  "response": {
+    "acceptance_receipt": "optional",
+    "final_receipt": "optional",
+    "outcome_events": []
+  }
+}

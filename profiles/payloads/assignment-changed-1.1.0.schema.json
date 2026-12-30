@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/assignment-changed/1.1.0.schema.json",
+  "title": "An Orgo assignment was committed or changed Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assignment_ref",
+    "task_ref",
+    "subject_ref",
+    "state",
+    "owner_revision",
+    "changed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "maxProperties": 30
+    },
+    "assignment_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "task_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "state": {
+      "enum": [
+        "assigned",
+        "unassigned",
+        "revoked"
+      ]
+    },
+    "owner_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "changed_at": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 1
+    }
+  }
+}

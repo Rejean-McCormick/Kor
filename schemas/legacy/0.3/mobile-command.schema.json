@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/orgo/mobile-command-v1.json",
+  "title": "Kor Offline Command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command_id", "operation", "payload", "created_at"],
+  "properties": {
+    "command_id": { "type": "string", "format": "uuid" },
+    "operation": {
+      "enum": [
+        "task.status.request",
+        "evidence.upload",
+        "comment.create",
+        "signal.accept_draft",
+        "offer.accept_intent",
+        "location.batch",
+        "mandate.receipt.upload"
+      ]
+    },
+    "aggregate_ref": { "type": ["string", "null"], "maxLength": 256 },
+    "base_revision": { "type": ["integer", "null"], "minimum": 0 },
+    "payload": { "type": "object" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "depends_on": {
+      "type": "array",
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string", "format": "uuid" }
+    }
+  }
+}

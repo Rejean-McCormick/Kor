@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/schemas/delivery-receipt/1.0/kor-delivery-receipt.schema.json",
+  "title": "Kor Transport Delivery Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "delivery_id",
+    "channel",
+    "status",
+    "at"
+  ],
+  "properties": {
+    "delivery_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "channel": {
+      "enum": [
+        "email",
+        "push",
+        "relay",
+        "local",
+        "voice"
+      ]
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "delivered",
+        "failed",
+        "expired"
+      ]
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "interaction_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "projection_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "provider_or_peer_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "payload_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "metadata": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

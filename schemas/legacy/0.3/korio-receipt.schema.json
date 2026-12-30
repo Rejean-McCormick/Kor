@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/schemas/korio-receipt.schema.json",
+  "title": "Korio Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipt_id", "korio_id", "kind", "at", "issuer"],
+  "properties": {
+    "receipt_id": {"type": "string", "minLength": 10, "maxLength": 128},
+    "korio_id": {"type": "string", "minLength": 10, "maxLength": 128},
+    "kind": {"enum": ["relay_accepted", "gateway_received", "delivered", "opened", "responded", "verification", "execution", "reconciliation"]},
+    "at": {"type": "string", "format": "date-time"},
+    "issuer": {"type": "string", "minLength": 1, "maxLength": 512},
+    "transport": {"enum": ["cloud", "relay", "email", "qr", "voice", "other"]},
+    "status": {"type": ["string", "null"], "maxLength": 128},
+    "detail": {"type": "object", "additionalProperties": true},
+    "signature": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "alg": {"type": "string"},
+        "kid": {"type": "string"},
+        "value": {"type": "string"}
+      }
+    }
+  }
+}

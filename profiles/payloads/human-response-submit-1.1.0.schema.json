@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.koali.invalid/kor/profiles/payloads/human-response-submit/1.1.0.schema.json",
+  "title": "Generic structured human response when no narrower owner Profile exists Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_ref",
+    "response_schema_ref",
+    "response"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "human_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "maxProperties": 30
+    },
+    "context_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "response_schema_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "response": {
+      "type": "object",
+      "minProperties": 1
+    }
+  }
+}

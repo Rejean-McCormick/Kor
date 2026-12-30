@@ -1,0 +1,14 @@
+# Sensitive local Koali tokens, Fernet key, and runtime DB; never include in source snapshots
+.koali-runtime/
+.pytest_tmp/
+var/
+.env
+.env.*
+
+# Historical local patch backups / generated build outputs
+.koali-update-backups/
+.venv/
+__pycache__/
+.pytest_cache/
+.gradle/
+**/build/

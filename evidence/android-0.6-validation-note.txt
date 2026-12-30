@@ -1,0 +1,6 @@
+Kor 0.6.0-dev Android source changed after the historical Android build/lint/JUnit evidence in this directory.
+Current host validation is BLOCKED because android/gradle/wrapper/gradle-wrapper.jar is absent and no Android SDK/Gradle installation is available.
+Required rerun in a conforming environment:
+  cd android
+  ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+Do not treat evidence/android-build.txt, evidence/android-junit.xml, evidence/android-lint.txt or evidence/apk.sha256 as proof for the 0.6.0-dev source.

@@ -1,0 +1,18 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "availability_id": "example-reference",
+    "subject_ref": "example-reference",
+    "starts_at": "2030-01-01T00:00:00Z",
+    "ends_at": "2030-01-01T00:00:00Z",
+    "version": 1
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "availability_id",
+    "subject_ref",
+    "starts_at",
+    "ends_at",
+    "version"
+  ]
+}

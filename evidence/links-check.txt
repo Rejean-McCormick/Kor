@@ -1,0 +1,2 @@
+Kor 0.7 documentation link check — 2026-10-02
+289 local Markdown links resolve

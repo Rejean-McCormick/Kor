@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+var/
+.env
+*.sqlite3*
+.gradle/
+local.properties
+**/build/
+
+pytest-of-root/
+.kotlin/
+*.db*
+
+# Local Koali runtime credentials and test fixtures (never version)
+.koali-runtime/
+.pytest_tmp/

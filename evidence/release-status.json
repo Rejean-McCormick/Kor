@@ -1,0 +1,20 @@
+{
+  "version": "0.7.0",
+  "gates": {
+    "service_targeted_tests": "48_passed",
+    "contract_checks": "passed",
+    "python_compileall": "passed",
+    "owner_surface_1_2": "implemented",
+    "adaptive_android_source": "implemented_not_compiled_in_snapshot",
+    "oidc_pkce_android": "implemented_requires_deployment_config",
+    "camera_qr_audio_file_location_capture": "implemented_requires_real_device_validation",
+    "fcm": "implemented_optional_requires_service_account_and_app_config",
+    "connectivity_state": "implemented",
+    "android_compile": "blocked_missing_wrapper_jar_and_sdk",
+    "canonical_ik_conformance": "blocked_missing_dependency",
+    "konnaxion_orgo_surface_publishers": "external_not_supplied",
+    "owner_action_binding": "port_implemented_external_binding_required",
+    "privacy_security_review": "not_run",
+    "production_release": "not_declared"
+  }
+}

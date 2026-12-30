@@ -1,0 +1,90 @@
+{
+  "status": "target-proposals-not-owner-registered",
+  "version": "1.1.0",
+  "profiles": [
+    {
+      "id": "orgo.assignment.changed",
+      "version": "1.1.0",
+      "descriptor": "assignment-changed-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "kor.availability.changed",
+      "version": "1.1.0",
+      "descriptor": "availability-changed-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.contribution.submit",
+      "version": "1.1.0",
+      "descriptor": "contribution-submit-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.evidence.submit",
+      "version": "1.1.0",
+      "descriptor": "evidence-submit-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "kor.human.read",
+      "version": "1.1.0",
+      "descriptor": "human-read-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "kor.human.response.submit",
+      "version": "1.1.0",
+      "descriptor": "human-response-submit-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "kor.location.session.changed",
+      "version": "1.1.0",
+      "descriptor": "location-session-changed-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.role.proposal.published",
+      "version": "1.1.0",
+      "descriptor": "role-proposal-published-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.role.proposal.respond",
+      "version": "1.1.0",
+      "descriptor": "role-proposal-respond-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.task.offer.published",
+      "version": "1.1.0",
+      "descriptor": "task-offer-published-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.task.offer.respond",
+      "version": "1.1.0",
+      "descriptor": "task-offer-respond-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.work.acknowledge",
+      "version": "1.1.0",
+      "descriptor": "work-acknowledge-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.work.instruction.published",
+      "version": "1.1.0",
+      "descriptor": "work-instruction-published-1.1.0.profile.json",
+      "admitted": false
+    },
+    {
+      "id": "orgo.work.status.submit",
+      "version": "1.1.0",
+      "descriptor": "work-status-submit-1.1.0.profile.json",
+      "admitted": false
+    }
+  ]
+}

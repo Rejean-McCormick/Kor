@@ -1,0 +1,16 @@
+{
+  "valid": {
+    "schema_version": "1.1.0",
+    "interaction_id": "example-reference",
+    "subject_ref": "example-reference",
+    "observed_at": "2030-01-01T00:00:00Z",
+    "consent_policy_ref": "example-reference"
+  },
+  "invalid_missing_required": [
+    "schema_version",
+    "interaction_id",
+    "subject_ref",
+    "observed_at",
+    "consent_policy_ref"
+  ]
+}
