@@ -1,6 +1,6 @@
 # Security Policy
 
-See [`docs/18_SECURITY_THREAT_MODEL.md`](docs/18_SECURITY_THREAT_MODEL.md) for the security architecture.
+See [`docs/18_SECURITY_THREAT_MODEL.md`](../../../docs/18_SECURITY_THREAT_MODEL.md) for the security architecture.
 
 ## Reporting
 
