@@ -19,6 +19,7 @@ class QrScannerActivity : ComponentActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     private val finished = AtomicBoolean(false)
 
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val previewView = PreviewView(this).apply { scaleType = PreviewView.ScaleType.FILL_CENTER }
