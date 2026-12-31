@@ -54,7 +54,7 @@ class AttentionTest {
 
     @Test fun dismissedContentDoesNotPromoteUntilItsDeadline() {
         val value = surface("changed", MobileAttention(changed = true, priorityBand = 2))
-        val hidden = LocalUxState("changed", dismissedUntil = now.plusSeconds(3600))
+        val hidden = LocalUxState("changed", dismissedRevision = value.revision, dismissedUntil = now.plusSeconds(3600))
         assertTrue(rankPromotedSurfaces(listOf(value), mapOf("changed" to hidden), "home_attention", now).isEmpty())
         assertFalse(rankPromotedSurfaces(listOf(value), mapOf("changed" to hidden.copy(dismissedUntil = now.minusSeconds(1))), "home_attention", now).isEmpty())
     }
